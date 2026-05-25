@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+  ThirdPartyClaimSyncBatch.xml
+  ==============================
+  Registers the ThirdPartyClaimSyncBatch as a ClaimCenter batch process.
+  Scheduled to run every 5 minutes via ClaimCenter's batch framework.
+
+  Compatible: Guidewire ClaimCenter 9.x / 10.x / Cloud (Jasmine+)
+  Author    : Soumya | Senior Guidewire ClaimCenter Developer
+-->
+<BatchProcess
+  xmlns="http://guidewire.com/batches"
+  name="ThirdPartyClaimSyncBatch"
+  desc="Fetches FNOL/Claim records from the third-party REST API every 5 minutes,
+        processes the past 24 hours of workload using pagination,
+        and upserts claims in ClaimCenter with retry and error handling."
+  type="Standard"
+  workItemClassName="gw.integration.ThirdPartyClaimSyncBatch"
+  throttle="1"
+  enabled="true">
+
+  <!--
+    Schedule: every 5 minutes
+    ClaimCenter uses cron-style expressions for batch scheduling.
+    0 0/5 * * * ? = every 5 minutes, every hour, every day
+  -->
+  <Schedule cronExpression="0 0/5 * * * ?"/>
+
+</BatchProcess>

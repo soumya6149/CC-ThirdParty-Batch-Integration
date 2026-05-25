@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<!--
+  ThirdPartyClaimError.eti
+  ==========================
+  Custom entity to persist batch processing errors for
+  third-party claim sync failures.
+
+  Stores: raw JSON payload, error message, retry count,
+  external reference, claim number, and timestamps.
+
+  Compatible: Guidewire ClaimCenter 9.x / 10.x / Cloud (Jasmine+)
+  Author    : Soumya | Senior Guidewire ClaimCenter Developer
+-->
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="ThirdPartyClaimError"
+  type="retireable"
+  desc="Stores failed third-party claim sync records for investigation and reprocessing.">
+
+  <!-- External system identifiers -->
+  <column name="ThirdPartyReferenceNumber"
+          type="varchar"
+          size="100"
+          nullok="true"
+          desc="Third-party system reference number for the failed record."/>
+
+  <column name="ClaimNumber"
+          type="varchar"
+          size="50"
+          nullok="true"
+          desc="ClaimCenter claim number if matched; null if create attempt failed."/>
+
+  <!-- Payload and error details -->
+  <column name="RawPayload"
+          type="mediumtext"
+          nullok="false"
+          desc="Raw JSON payload received from the third-party system."/>
+
+  <column name="ErrorMessage"
+          type="mediumtext"
+          nullok="false"
+          desc="Full error message and stack trace from the failed processing attempt."/>
+
+  <column name="ErrorCode"
+          type="varchar"
+          size="50"
+          nullok="true"
+          desc="Categorized error code: MATCH_FAILED, CREATE_FAILED, UPDATE_FAILED, PARSE_ERROR, AUTH_ERROR."/>
+
+  <!-- Retry tracking -->
+  <column name="RetryCount"
+          type="integer"
+          nullok="false"
+          default="0"
+          desc="Number of retry attempts made (max 3)."/>
+
+  <column name="MaxRetriesReached"
+          type="boolean"
+          nullok="false"
+          default="false"
+          desc="True when all 3 retry attempts have been exhausted."/>
+
+  <!-- Timestamps -->
+  <column name="FirstFailedTime"
+          type="datetime"
+          nullok="false"
+          desc="Timestamp of the first failure for this record."/>
+
+  <column name="LastAttemptTime"
+          type="datetime"
+          nullok="true"
+          desc="Timestamp of the most recent retry attempt."/>
+
+  <column name="BatchRunId"
+          type="varchar"
+          size="100"
+          nullok="true"
+          desc="Unique ID of the batch run that produced this error, for traceability."/>
+
+  <!-- Resolution -->
+  <column name="Resolved"
+          type="boolean"
+          nullok="false"
+          default="false"
+          desc="True when the error has been manually resolved or reprocessed successfully."/>
+
+  <column name="ResolvedBy"
+          type="varchar"
+          size="100"
+          nullok="true"
+          desc="Username of the person who resolved the error."/>
+
+  <column name="ResolvedTime"
+          type="datetime"
+          nullok="true"
+          desc="Timestamp when the error was resolved."/>
+
+</entity>

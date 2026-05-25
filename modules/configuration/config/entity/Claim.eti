@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+  Claim.eti — Entity Extension
+  ==============================
+  Adds ThirdPartyReferenceNumber field to the Claim entity.
+  Used to store the external system's unique reference ID
+  for cross-system claim traceability.
+
+  Compatible: Guidewire ClaimCenter 9.x / 10.x / Cloud (Jasmine+)
+  Author    : Soumya | Senior Guidewire ClaimCenter Developer
+-->
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="Claim"
+  type="extension">
+
+  <column
+    name="ThirdPartyReferenceNumber"
+    type="varchar"
+    size="100"
+    nullok="true"
+    desc="Unique reference number from the third-party external system for this claim."/>
+
+</entity>
